@@ -20,7 +20,9 @@ from typing import Optional
 from graph.structured import parse_and_validate
 from pydantic import BaseModel, Field
 
-JUDGE_MODEL = os.getenv("ARO_JUDGE_MODEL", "openai/gpt-oss-120b:free")
+# Withdrawn GPT-OSS-120B :free replaced. The judge is deliberately from a
+# different model family than the agents, so ARO is not grading itself.
+JUDGE_MODEL = os.getenv("ARO_JUDGE_MODEL", "particle-ai/particle-1:free")
 
 
 class JudgeVerdict(BaseModel):

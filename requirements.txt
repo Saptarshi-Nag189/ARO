@@ -23,7 +23,7 @@ httpx==0.28.1
 networkx==3.6.1
 
 # ── Vector Memory ───────────────────
-chromadb==1.0.0
+chromadb==1.5.9  # 1.0.0 has no prebuilt wheel for Python 3.12 on Windows
 
 # ── Web Search ──────────────────────
 ddgs>=9.0  # successor of the deprecated duckduckgo-search package

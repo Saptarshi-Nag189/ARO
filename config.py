@@ -16,9 +16,13 @@ load_dotenv()
 
 # ─── Model IDs ───────────────────────────────────────────────────────────────
 # These are the OpenRouter model identifiers for free-tier models.
-MODEL_TRINITY = "arcee-ai/trinity-large-preview:free"
-MODEL_STEP    = "stepfun/step-3.5-flash:free"
-MODEL_GPT_OSS = "openai/gpt-oss-120b:free"
+# The original free models (Trinity Large Preview, Step 3.5 Flash, GPT-OSS-120B
+# :free) were withdrawn from OpenRouter, which made every agent call fail.
+# All three roles now use Nemotron 3 Ultra :free, verified end to end against
+# the eval set. The constant names are kept so per-model key routing still works.
+MODEL_TRINITY = "nvidia/nemotron-3-ultra-550b-a55b:free"
+MODEL_STEP    = "nvidia/nemotron-3-ultra-550b-a55b:free"
+MODEL_GPT_OSS = "nvidia/nemotron-3-ultra-550b-a55b:free"
 
 
 @dataclass
